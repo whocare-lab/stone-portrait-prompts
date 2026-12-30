@@ -1,0 +1,122 @@
+[
+ {
+  "id": "headshot",
+  "名稱": "專業形象照",
+  "一句話": "履歷、講師簡介、社群頭像，臨時要用也來得及。",
+  "圖片": "img/headshot.webp",
+  "圖片說明": "AI 生成示範：中年男士穿炭灰西裝外套，深棗紅背景的胸上形象照",
+  "分享圖": "img/headshot-share.jpg",
+  "完整版": "Generate a professional, high-resolution profile headshot based on the uploaded portrait photo, strictly maintaining the exact facial structure, features, and identity of the person.\n\nSubject & Attire: Wearing a tailored charcoal gray smart-casual blazer. Natural, confident, and approachable expression.\nComposition & Framing: Chest-up framing with ample headroom, facing slightly toward the camera with direct eye contact.\nLighting & Background: Soft diffused studio lighting that evenly illuminates the face without harsh shadows, set against a solid dark maroon background.\nQuality & Style: Shallow depth of field with sharp focus on the eyes, crisp fabric detail on the blazer, realistic natural skin texture, and bright, warm cinematic color grading. Photorealistic, editorial portrait quality.",
+  "精簡版": "Generate a professional, high-resolution profile headshot based on the uploaded portrait photo, strictly maintaining the exact facial structure, features, and identity of the person. Subject wearing a tailored charcoal gray smart-casual blazer with a confident, professional, and approachable expression. Chest-up framing with ample headroom. Soft diffused studio lighting, solid dark maroon background. Shallow depth of field focused on the eyes, crisp fabric detail, realistic skin texture, bright warm cinematic color grading.",
+  "選項": [
+   {
+    "標題": "背景",
+    "預設": "深棗紅",
+    "其他": [
+     {
+      "名稱": "海軍藍",
+      "替換": [
+       [
+        "solid dark maroon background",
+        "solid navy blue background"
+       ]
+      ]
+     },
+     {
+      "名稱": "淺灰",
+      "替換": [
+       [
+        "solid dark maroon background",
+        "clean light gray studio background"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "標題": "服裝",
+    "預設": "炭灰西裝外套",
+    "其他": [
+     {
+      "名稱": "黑西裝白襯衫",
+      "替換": [
+       [
+        "tailored charcoal gray smart-casual blazer",
+        "classic black suit with a white shirt"
+       ],
+       [
+        "on the blazer",
+        "on the suit"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "chibi",
+  "名稱": "真人與 Q 版公仔",
+  "一句話": "把自己變成一隻小公仔，再跟它合照。",
+  "圖片": "img/chibi.webp",
+  "圖片說明": "AI 生成示範：女士手上托著同髮型、同服裝的 Q 版公仔",
+  "分享圖": "img/chibi-share.jpg",
+  "完整版": "A realistic studio photograph based on the uploaded portrait photo, strictly maintaining the exact facial structure, features, and identity of the person. The real person is standing or sitting naturally and smiling warmly while holding or standing beside a cute miniature chibi-style 3D vinyl figure version of themselves wearing the exact same outfit and hairstyle. The chibi figure has glossy blind-box toy textures, big expressive eyes, and fine sculpted details. Soft diffused studio lighting, clean minimalist background, shallow depth of field, sharp focus on both the person and the figure, photorealistic editorial quality.",
+  "精簡版": "Realistic studio photo based on the uploaded portrait, keeping exact facial identity. The real person smiles warmly beside a cute miniature chibi-style 3D vinyl figure version of themselves in the same outfit and hairstyle. Glossy blind-box toy texture, soft diffused studio lighting, clean minimalist background, shallow depth of field, photorealistic.",
+  "選項": [
+   {
+    "標題": "姿勢",
+    "預設": "自然合照",
+    "其他": [
+     {
+      "名稱": "單手托著",
+      "替換": [
+       [
+        "while holding or standing beside a cute",
+        "while gently holding in one hand a cute"
+       ],
+       [
+        "smiles warmly beside a cute",
+        "smiles warmly while gently holding in one hand a cute"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "標題": "公仔質感",
+    "預設": "亮面盲盒",
+    "其他": [
+     {
+      "名稱": "霧面黏土",
+      "替換": [
+       [
+        "glossy blind-box toy textures",
+        "matte clay toy textures"
+       ],
+       [
+        "Glossy blind-box toy texture",
+        "Matte clay toy texture"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "標題": "背景",
+    "預設": "簡潔素色",
+    "其他": [
+     {
+      "名稱": "暖米色",
+      "替換": [
+       [
+        "clean minimalist background",
+        "warm cream-colored background"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]
