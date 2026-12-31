@@ -21,3 +21,35 @@ label{position:relative;cursor:pointer}label input{position:absolute;opacity:0;i
 footer{padding-top:32px;padding-bottom:48px;margin-top:36px;border-top:1px solid var(--line);color:var(--dim);font-size:1rem}footer b{color:var(--ink)}.note{margin-top:14px;max-width:42em}
 @media(min-width:760px){.wall{grid-template-columns:1fr 1fr;gap:52px 32px}.one{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;padding-top:16px}.one .pic{position:sticky;top:20px;align-self:start}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* 首頁整合：快速複製雙版本、原文預覽、進階客製化 */
+.home .quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.home .quick-actions .go{width:100%;padding:0 8px;font-size:1rem}
+.home .quick-actions .go.secondary{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.home .quick-actions .go.secondary:hover{background:#e0b87214}
+.home .say:empty{display:none}
+.home .custom-link{margin:10px 0 8px;color:var(--gold);width:fit-content;gap:8px;text-decoration:none}
+.home .custom-link:hover{text-decoration:underline}
+.home .prompt-previews{display:grid;gap:8px;margin-top:4px}
+.home .prompt-previews details{border:1px solid var(--line);border-radius:8px;background:#14110f;overflow:hidden}
+.home .prompt-previews summary{padding:12px 14px;cursor:pointer;color:var(--ink);font-weight:700;font-size:.94rem}
+.home .prompt-previews details[open] summary{border-bottom:1px solid var(--line);color:var(--gold)}
+.home .prompt-previews pre{border-radius:0;padding:14px;font-size:.86rem;line-height:1.65;max-height:320px;overflow:auto}
+@media(max-width:759px){.home .prompt-previews pre{max-height:none}.home .quick-actions .go{min-height:48px}}
+
+/* 使用者作品相簿：保留完整構圖、自動輪播及可停播的手動控制 */
+.gallery-frame{min-width:0;position:relative}
+.gallery-pic{display:block;aspect-ratio:4/5;background:#13100e;overflow:hidden;border:1px solid var(--line)}
+.gallery-pic .gallery-image{display:block;width:100%;height:100%;object-fit:contain}
+.gallery-pic h2{margin:0}
+.one .gallery-pic:after{content:none}
+.gallery-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0 0;min-height:54px}
+.gallery-info{min-width:0;flex:1;display:flex;flex-direction:column;gap:0}
+.gallery-caption{font-size:.83rem;color:var(--dim);line-height:1.45;overflow-wrap:anywhere}
+.gallery-count{font-size:.75rem;color:var(--gold);font-variant-numeric:tabular-nums}
+.gallery-buttons{display:flex;gap:4px;align-items:center}
+.gallery-buttons button{min-width:44px;height:44px;padding:0 8px;border:1px solid var(--line);background:#16120f;color:var(--ink);border-radius:7px;font:700 1rem/1 "Noto Sans TC",system-ui,sans-serif;cursor:pointer}
+.gallery-buttons button:hover,.gallery-buttons button:focus-visible{border-color:var(--gold);color:var(--gold)}
+.gallery-buttons .gallery-play{font-size:.78rem;min-width:54px;color:var(--gold)}
+@media(min-width:760px){.one .gallery-frame{position:sticky;top:20px;align-self:start}.one .gallery-pic{position:relative;top:auto}}
+@media(max-width:380px){.gallery-toolbar{gap:5px}.gallery-buttons{gap:3px}.gallery-buttons button{min-width:40px;padding:0 5px}.gallery-buttons .gallery-play{min-width:48px}}

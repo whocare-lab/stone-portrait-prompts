@@ -29,23 +29,55 @@ label{position:relative;cursor:pointer}label input{position:absolute;opacity:0;i
 footer{padding-top:32px;padding-bottom:48px;margin-top:36px;border-top:1px solid var(--line);color:var(--dim);font-size:1rem}footer b{color:var(--ink)}.note{margin-top:14px;max-width:42em}
 @media(min-width:760px){.wall{grid-template-columns:1fr 1fr;gap:52px 32px}.one{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;padding-top:16px}.one .pic{position:sticky;top:20px;align-self:start}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* 首頁整合：快速複製雙版本、原文預覽、進階客製化 */
+.home .quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.home .quick-actions .go{width:100%;padding:0 8px;font-size:1rem}
+.home .quick-actions .go.secondary{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.home .quick-actions .go.secondary:hover{background:#e0b87214}
+.home .say:empty{display:none}
+.home .custom-link{margin:10px 0 8px;color:var(--gold);width:fit-content;gap:8px;text-decoration:none}
+.home .custom-link:hover{text-decoration:underline}
+.home .prompt-previews{display:grid;gap:8px;margin-top:4px}
+.home .prompt-previews details{border:1px solid var(--line);border-radius:8px;background:#14110f;overflow:hidden}
+.home .prompt-previews summary{padding:12px 14px;cursor:pointer;color:var(--ink);font-weight:700;font-size:.94rem}
+.home .prompt-previews details[open] summary{border-bottom:1px solid var(--line);color:var(--gold)}
+.home .prompt-previews pre{border-radius:0;padding:14px;font-size:.86rem;line-height:1.65;max-height:320px;overflow:auto}
+@media(max-width:759px){.home .prompt-previews pre{max-height:none}.home .quick-actions .go{min-height:48px}}
+
+/* 使用者作品相簿：保留完整構圖、自動輪播及可停播的手動控制 */
+.gallery-frame{min-width:0;position:relative}
+.gallery-pic{display:block;aspect-ratio:4/5;background:#13100e;overflow:hidden;border:1px solid var(--line)}
+.gallery-pic .gallery-image{display:block;width:100%;height:100%;object-fit:contain}
+.gallery-pic h2{margin:0}
+.one .gallery-pic:after{content:none}
+.gallery-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0 0;min-height:54px}
+.gallery-info{min-width:0;flex:1;display:flex;flex-direction:column;gap:0}
+.gallery-caption{font-size:.83rem;color:var(--dim);line-height:1.45;overflow-wrap:anywhere}
+.gallery-count{font-size:.75rem;color:var(--gold);font-variant-numeric:tabular-nums}
+.gallery-buttons{display:flex;gap:4px;align-items:center}
+.gallery-buttons button{min-width:44px;height:44px;padding:0 8px;border:1px solid var(--line);background:#16120f;color:var(--ink);border-radius:7px;font:700 1rem/1 "Noto Sans TC",system-ui,sans-serif;cursor:pointer}
+.gallery-buttons button:hover,.gallery-buttons button:focus-visible{border-color:var(--gold);color:var(--gold)}
+.gallery-buttons .gallery-play{font-size:.78rem;min-width:54px;color:var(--gold)}
+@media(min-width:760px){.one .gallery-frame{position:sticky;top:20px;align-self:start}.one .gallery-pic{position:relative;top:auto}}
+@media(max-width:380px){.gallery-toolbar{gap:5px}.gallery-buttons{gap:3px}.gallery-buttons button{min-width:40px;padding:0 5px}.gallery-buttons .gallery-play{min-width:48px}}
 </style>
 </head>
 <body>
 <header><a class="brand" href="https://todo168.org/">石頭哥工具箱</a><a href="https://todo168.org/light/">枕著光飛翔</a></header>
-<main class="one"><div class="pic"><img src="https://whocare-lab.github.io/stone-portrait-prompts/img/chibi.webp" width="1122" height="1402" alt="AI 生成示範：女士手上托著同髮型、同服裝的 Q 版公仔" fetchpriority="high"></div>
+<main class="one"><section class="gallery-frame" data-gallery="chibi" data-gallery-mode="detail" aria-label="真人與 Q 版公仔照片輪播"><a class="pic gallery-pic" href="https://whocare-lab.github.io/stone-portrait-prompts/img/gallery/rose-pink-chibi.png" target="_blank" rel="noopener" aria-label="放大目前照片"><img class="gallery-image" src="https://whocare-lab.github.io/stone-portrait-prompts/img/gallery/rose-pink-chibi.png" alt="玫瑰姊｜粉色穿搭與 Q 版公仔" decoding="async" fetchpriority="high"></a><div class="gallery-toolbar"><div class="gallery-info"><span class="gallery-caption">玫瑰姊｜粉色穿搭與 Q 版公仔</span><span class="gallery-count">1 / 7</span></div><div class="gallery-buttons"><button type="button" class="gallery-prev" aria-label="上一張照片">‹</button><button type="button" class="gallery-play" aria-label="暫停照片輪播">暫停</button><button type="button" class="gallery-next" aria-label="下一張照片">›</button></div></div></section>
 <div class="txt"><a class="back" href="../">← 全部人像</a><h1>真人與 Q 版公仔</h1><p>把自己變成一隻小公仔，再跟它合照。</p>
 <form><fieldset><legend>姿勢</legend><label><input type="radio" name="g0" value="0" checked><span>自然合照</span></label><label><input type="radio" name="g0" value="1"><span>單手托著</span></label></fieldset><fieldset><legend>公仔質感</legend><label><input type="radio" name="g1" value="0" checked><span>亮面盲盒</span></label><label><input type="radio" name="g1" value="1"><span>霧面黏土</span></label></fieldset><fieldset><legend>背景</legend><label><input type="radio" name="g2" value="0" checked><span>簡潔素色</span></label><label><input type="radio" name="g2" value="1"><span>暖米色</span></label></fieldset><fieldset><legend>長度</legend><label><input type="radio" name="v" value="完整版" checked><span>完整版</span></label><label><input type="radio" name="v" value="精簡版"><span>精簡版</span></label></fieldset></form>
-<p class="say hint">選好之後，下面的提示詞會自動換好。照片是預設款的示範。</p>
+<p class="say hint">選好之後，下面的提示詞會自動換好。相簿包含不同延伸風格，未必與目前所選設定完全相同。</p>
 <pre id="p" tabindex="0" lang="en">A realistic studio photograph based on the uploaded portrait photo, strictly maintaining the exact facial structure, features, and identity of the person. The real person is standing or sitting naturally and smiling warmly while holding or standing beside a cute miniature chibi-style 3D vinyl figure version of themselves wearing the exact same outfit and hairstyle. The chibi figure has glossy blind-box toy textures, big expressive eyes, and fine sculpted details. Soft diffused studio lighting, clean minimalist background, shallow depth of field, sharp focus on both the person and the figure, photorealistic editorial quality.</pre>
 <div class="bar"><button class="go" data-copy="chibi">複製提示詞</button><a class="more" href="https://gemini.google.com/" target="_blank" rel="noopener">打開 Gemini</a></div><p class="say" role="status"></p>
 <a class="next" href="../headshot/"><img src="https://whocare-lab.github.io/stone-portrait-prompts/img/headshot.webp" alt="" loading="lazy" width="1122" height="1402"><span>下一款<b>專業形象照</b></span></a></div></main>
-<footer><b>石頭哥</b><p>元智 DBA博士生｜教育部部定講師<br>27年半導體品管副處｜元智大學業師｜明新科大講師</p><p class="note">示範照片由 AI 生成，不是真實人物。請用自己的照片，或先取得對方同意。這裡只提供提示詞，不會收到你的照片。</p></footer>
-<script>const DATA=[{"id": "chibi", "名稱": "真人與 Q 版公仔", "一句話": "把自己變成一隻小公仔，再跟它合照。", "圖片": "img/chibi.webp", "圖片說明": "AI 生成示範：女士手上托著同髮型、同服裝的 Q 版公仔", "分享圖": "img/chibi-share.jpg", "完整版": "A realistic studio photograph based on the uploaded portrait photo, strictly maintaining the exact facial structure, features, and identity of the person. The real person is standing or sitting naturally and smiling warmly while holding or standing beside a cute miniature chibi-style 3D vinyl figure version of themselves wearing the exact same outfit and hairstyle. The chibi figure has glossy blind-box toy textures, big expressive eyes, and fine sculpted details. Soft diffused studio lighting, clean minimalist background, shallow depth of field, sharp focus on both the person and the figure, photorealistic editorial quality.", "精簡版": "Realistic studio photo based on the uploaded portrait, keeping exact facial identity. The real person smiles warmly beside a cute miniature chibi-style 3D vinyl figure version of themselves in the same outfit and hairstyle. Glossy blind-box toy texture, soft diffused studio lighting, clean minimalist background, shallow depth of field, photorealistic.", "選項": [{"標題": "姿勢", "預設": "自然合照", "其他": [{"名稱": "單手托著", "替換": [["while holding or standing beside a cute", "while gently holding in one hand a cute"], ["smiles warmly beside a cute", "smiles warmly while gently holding in one hand a cute"]]}]}, {"標題": "公仔質感", "預設": "亮面盲盒", "其他": [{"名稱": "霧面黏土", "替換": [["glossy blind-box toy textures", "matte clay toy textures"], ["Glossy blind-box toy texture", "Matte clay toy texture"]]}]}, {"標題": "背景", "預設": "簡潔素色", "其他": [{"名稱": "暖米色", "替換": [["clean minimalist background", "warm cream-colored background"]]}]}]}];
+<footer><b>石頭哥</b><p>元智 DBA博士生｜教育部部定講師<br>27年半導體品管副處｜元智大學業師｜明新科大講師</p><p class="note">作品包含 AI 虛構示範，以及石頭哥、玫瑰姊分享的人像創作；不同原照、提示詞與模型可能產生不同效果。請使用本人或經同意的照片。本頁不會接收讀者上傳的照片。</p></footer>
+<script>const DATA=[{"id": "chibi", "名稱": "真人與 Q 版公仔", "一句話": "把自己變成一隻小公仔，再跟它合照。", "圖片": "img/chibi.webp", "圖片說明": "AI 生成示範：女士手上托著同髮型、同服裝的 Q 版公仔", "分享圖": "img/chibi-share.jpg", "完整版": "A realistic studio photograph based on the uploaded portrait photo, strictly maintaining the exact facial structure, features, and identity of the person. The real person is standing or sitting naturally and smiling warmly while holding or standing beside a cute miniature chibi-style 3D vinyl figure version of themselves wearing the exact same outfit and hairstyle. The chibi figure has glossy blind-box toy textures, big expressive eyes, and fine sculpted details. Soft diffused studio lighting, clean minimalist background, shallow depth of field, sharp focus on both the person and the figure, photorealistic editorial quality.", "精簡版": "Realistic studio photo based on the uploaded portrait, keeping exact facial identity. The real person smiles warmly beside a cute miniature chibi-style 3D vinyl figure version of themselves in the same outfit and hairstyle. Glossy blind-box toy texture, soft diffused studio lighting, clean minimalist background, shallow depth of field, photorealistic.", "選項": [{"標題": "姿勢", "預設": "自然合照", "其他": [{"名稱": "單手托著", "替換": [["while holding or standing beside a cute", "while gently holding in one hand a cute"], ["smiles warmly beside a cute", "smiles warmly while gently holding in one hand a cute"]]}]}, {"標題": "公仔質感", "預設": "亮面盲盒", "其他": [{"名稱": "霧面黏土", "替換": [["glossy blind-box toy textures", "matte clay toy textures"], ["Glossy blind-box toy texture", "Matte clay toy texture"]]}]}, {"標題": "背景", "預設": "簡潔素色", "其他": [{"名稱": "暖米色", "替換": [["clean minimalist background", "warm cream-colored background"]]}]}], "相簿": [{"圖片": "img/gallery/rose-pink-chibi.png", "圖片說明": "玫瑰姊｜粉色穿搭與 Q 版公仔", "標示": "玫瑰姊｜粉色穿搭與 Q 版公仔"}, {"圖片": "img/gallery/stone-floral-chibi.png", "圖片說明": "石頭哥｜花襯衫與 Q 版公仔", "標示": "石頭哥｜花襯衫與 Q 版公仔"}, {"圖片": "img/gallery/rose-white-chibi.png", "圖片說明": "玫瑰姊｜白色穿搭與 Q 版公仔", "標示": "玫瑰姊｜白色穿搭與 Q 版公仔"}, {"圖片": "img/gallery/stone-yellow-chibi.png", "圖片說明": "石頭哥｜黃色穿搭與 Q 版公仔", "標示": "石頭哥｜黃色穿搭與 Q 版公仔"}, {"圖片": "img/gallery/rose-denim-chibi.png", "圖片說明": "玫瑰姊｜牛仔穿搭與 Q 版公仔", "標示": "玫瑰姊｜牛仔穿搭與 Q 版公仔"}, {"圖片": "img/gallery/stone-city-chibi.jpg", "圖片說明": "石頭哥｜街景與 Q 版公仔", "標示": "石頭哥｜街景與 Q 版公仔"}, {"圖片": "img/chibi.webp", "圖片說明": "AI 生成示範：女士手上托著同髮型、同服裝的 Q 版公仔", "標示": "AI 生成示範圖"}]}];
 const f=document.querySelector('form'),p=document.getElementById('p');
 // 依選項換字；mark=true 時標出換過的地方
-function make(d,mark){
-  let t=f?d[f.v.value]:d['完整版'];const M=[];
+function make(d,mark,version){
+  let t=d[version||(f?f.v.value:'完整版')];const M=[];
   if(f)d['選項'].forEach((g,k)=>{const n=+f['g'+k].value;if(n)for(const [a,b] of g['其他'][n-1]['替換'])if(t.includes(a)){t=t.replace(a,()=>b);M.push(b)}});
   return mark?[t,M]:t}
 if(f)f.onchange=()=>{const [t,M]=make(DATA[0],true);p.textContent='';let r=t;
@@ -54,10 +86,56 @@ if(f)f.onchange=()=>{const [t,M]=make(DATA[0],true);p.textContent='';let r=t;
   document.querySelector('[role=status]').textContent=''};
 async function put(t){try{await navigator.clipboard.writeText(t);return true}catch{
   const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}}
-document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{
-  const d=DATA.find(x=>x.id===b.dataset.copy),ok=await put(make(d)),s=b.parentElement.nextElementSibling;
-  b.textContent=ok?'已複製':'複製提示詞';s.textContent=ok?'到 Gemini 上傳照片，再貼上就可以了。':'這個瀏覽器不讓網頁複製，請長按提示詞自己複製。';
-  if(ok)setTimeout(()=>b.textContent='複製提示詞',2500)});
+document.querySelectorAll('[data-copy]').forEach(b=>{
+  const label=b.textContent.trim();let reset;
+  b.onclick=async()=>{
+    const d=DATA.find(x=>x.id===b.dataset.copy),version=b.dataset.version;
+    const t=make(d,false,version),ok=await put(t);
+    const card=b.closest('article'),s=card?card.querySelector('[role=status]'):b.parentElement.nextElementSibling;
+    clearTimeout(reset);
+    b.textContent=ok?'已複製 ✓':label;
+    s.textContent=ok?(version?version+'已複製；到 Gemini 上傳照片後貼上即可。':'到 Gemini 上傳照片，再貼上就可以了。'):'這個瀏覽器無法自動複製，請展開提示詞後手動複製。';
+    if(ok)reset=setTimeout(()=>b.textContent=label,2500);
+    else if(card){const preview=card.querySelector('details[data-preview="'+version+'"]');if(preview)preview.open=true;}
+  }
+});
+
+/* 每個主題各自輪播；只預載下一張，離開畫面或切換分頁時不再下載新的照片。 */
+document.querySelectorAll('[data-gallery]').forEach(frame=>{
+  const d=DATA.find(x=>x.id===frame.dataset.gallery);
+  const slides=d&&d['相簿'];
+  if(!slides||slides.length<2)return;
+  const root='https://whocare-lab.github.io/stone-portrait-prompts/';
+  const photo=frame.querySelector('.gallery-image'),link=frame.querySelector('.gallery-pic');
+  const caption=frame.querySelector('.gallery-caption'),count=frame.querySelector('.gallery-count');
+  const play=frame.querySelector('.gallery-play'),prev=frame.querySelector('.gallery-prev'),next=frame.querySelector('.gallery-next');
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  let position=0,requested=0,ticket=0,busy=false,inView=true,playing=!reduce.matches;
+  const cache=new Map();
+  function load(i){const src=root+slides[i]['圖片'];if(cache.has(src))return cache.get(src);
+    const pending=new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(src);im.onerror=()=>reject(new Error('image'));im.src=src;});
+    cache.set(src,pending);pending.catch(()=>cache.delete(src));return pending;}
+  function prefetch(){load((position+1)%slides.length).catch(()=>{});}
+  function show(i){
+    const target=(i+slides.length)%slides.length,version=++ticket;requested=target;busy=true;
+    load(target).then(src=>{
+      if(version!==ticket)return;
+      const slide=slides[target];position=target;photo.src=src;photo.alt=slide['圖片說明'];
+      caption.textContent=slide['標示'];count.textContent=(target+1)+' / '+slides.length;
+      if(frame.dataset.galleryMode==='detail')link.href=src;
+      busy=false;prefetch();
+    }).catch(()=>{if(version===ticket){busy=false;requested=position;}});
+  }
+  function playState(){play.textContent=playing?'暫停':'播放';play.setAttribute('aria-label',playing?'暫停照片輪播':'播放照片輪播');play.setAttribute('aria-pressed',String(playing));}
+  prev.addEventListener('click',()=>show(requested-1));
+  next.addEventListener('click',()=>show(requested+1));
+  play.addEventListener('click',()=>{playing=!playing;playState();});
+  reduce.addEventListener?.('change',()=>{if(reduce.matches){playing=false;playState();}});
+  let observer;if('IntersectionObserver' in window){observer=new IntersectionObserver(entries=>{inView=entries.some(e=>e.isIntersecting);if(inView)prefetch();},{threshold:.15});observer.observe(frame);}
+  else prefetch();
+  setInterval(()=>{if(playing&&!busy&&inView&&!document.hidden&&!frame.matches(':hover')&&!frame.matches(':focus-within'))show(position+1);},5500);
+  playState();
+});
 </script>
 </body>
 </html>

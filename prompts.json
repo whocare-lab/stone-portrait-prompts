@@ -52,6 +52,63 @@
      }
     ]
    }
+  ],
+  "相簿": [
+   {
+    "圖片": "img/gallery/stone-window-suit.jpg",
+    "圖片說明": "石頭哥｜西裝形象",
+    "標示": "石頭哥｜西裝形象"
+   },
+   {
+    "圖片": "img/gallery/rose-white-professional.png",
+    "圖片說明": "玫瑰姊｜俐落都會形象",
+    "標示": "玫瑰姊｜俐落都會形象"
+   },
+   {
+    "圖片": "img/gallery/stone-library.jpg",
+    "圖片說明": "石頭哥｜閱讀與知性形象",
+    "標示": "石頭哥｜閱讀與知性形象"
+   },
+   {
+    "圖片": "img/gallery/rose-studio.jpg",
+    "圖片說明": "玫瑰姊｜品牌空間形象",
+    "標示": "玫瑰姊｜品牌空間形象"
+   },
+   {
+    "圖片": "img/gallery/stone-white-shirt.png",
+    "圖片說明": "石頭哥｜棚拍形象",
+    "標示": "石頭哥｜棚拍形象"
+   },
+   {
+    "圖片": "img/gallery/rose-closeup.jpg",
+    "圖片說明": "玫瑰姊｜近景人像",
+    "標示": "玫瑰姊｜近景人像"
+   },
+   {
+    "圖片": "img/gallery/stone-studio.png",
+    "圖片說明": "石頭哥｜自然棚拍",
+    "標示": "石頭哥｜自然棚拍"
+   },
+   {
+    "圖片": "img/gallery/stone-brand-composite.png",
+    "圖片說明": "石頭哥｜個人品牌創作",
+    "標示": "石頭哥｜個人品牌創作"
+   },
+   {
+    "圖片": "img/gallery/stone-brand-illustration.jpg",
+    "圖片說明": "石頭哥｜個人品牌與肖像",
+    "標示": "石頭哥｜個人品牌與肖像"
+   },
+   {
+    "圖片": "img/gallery/stone-brand-lineart.jpg",
+    "圖片說明": "石頭哥｜線描品牌形象",
+    "標示": "石頭哥｜線描品牌形象"
+   },
+   {
+    "圖片": "img/headshot.webp",
+    "圖片說明": "AI 生成示範：中年男士穿炭灰西裝外套，深棗紅背景的胸上形象照",
+    "標示": "AI 生成示範圖"
+   }
   ]
  },
  {
@@ -116,6 +173,43 @@
       ]
      }
     ]
+   }
+  ],
+  "相簿": [
+   {
+    "圖片": "img/gallery/rose-pink-chibi.png",
+    "圖片說明": "玫瑰姊｜粉色穿搭與 Q 版公仔",
+    "標示": "玫瑰姊｜粉色穿搭與 Q 版公仔"
+   },
+   {
+    "圖片": "img/gallery/stone-floral-chibi.png",
+    "圖片說明": "石頭哥｜花襯衫與 Q 版公仔",
+    "標示": "石頭哥｜花襯衫與 Q 版公仔"
+   },
+   {
+    "圖片": "img/gallery/rose-white-chibi.png",
+    "圖片說明": "玫瑰姊｜白色穿搭與 Q 版公仔",
+    "標示": "玫瑰姊｜白色穿搭與 Q 版公仔"
+   },
+   {
+    "圖片": "img/gallery/stone-yellow-chibi.png",
+    "圖片說明": "石頭哥｜黃色穿搭與 Q 版公仔",
+    "標示": "石頭哥｜黃色穿搭與 Q 版公仔"
+   },
+   {
+    "圖片": "img/gallery/rose-denim-chibi.png",
+    "圖片說明": "玫瑰姊｜牛仔穿搭與 Q 版公仔",
+    "標示": "玫瑰姊｜牛仔穿搭與 Q 版公仔"
+   },
+   {
+    "圖片": "img/gallery/stone-city-chibi.jpg",
+    "圖片說明": "石頭哥｜街景與 Q 版公仔",
+    "標示": "石頭哥｜街景與 Q 版公仔"
+   },
+   {
+    "圖片": "img/chibi.webp",
+    "圖片說明": "AI 生成示範：女士手上托著同髮型、同服裝的 Q 版公仔",
+    "標示": "AI 生成示範圖"
    }
   ]
  }
